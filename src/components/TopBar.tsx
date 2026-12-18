@@ -1,0 +1,296 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Button,
+  Menu,
+  MenuItem,
+  MenuList,
+  MenuPopover,
+  MenuTrigger,
+  Popover,
+  PopoverSurface,
+  PopoverTrigger,
+  Tooltip,
+} from '@fluentui/react-components';
+import {
+  Add20Regular,
+  Add16Regular,
+  ArrowClockwise20Regular,
+  ChevronDown16Regular,
+  CloudArrowUp20Regular,
+  CloudCheckmark20Regular,
+  History20Regular,
+  Person20Regular,
+  Subtract16Regular,
+  Video20Filled,
+} from '@fluentui/react-icons';
+import type { DirectorySummaryStats, GateRecord } from '../../shared/types';
+import type { HealthInfo } from '../lib/api';
+
+interface TopBarProps {
+  mode: 'directory' | 'dashboard';
+  gates: GateRecord[];
+  summary?: DirectorySummaryStats | null;
+  health?: HealthInfo | null;
+  recognitionRate?: number | null;
+  zoomPct?: number;
+  onZoomChange?: (nextZoom: number) => void;
+  onRefresh: () => void;
+  onOpenRegistry: () => void;
+  onOpenDiagnostics?: () => void;
+  onOpenAddGate?: () => void;
+  onExportLogs?: () => void;
+  isRefreshing?: boolean;
+}
+
+export function TopBar({
+  mode,
+  gates,
+  summary,
+  health,
+  recognitionRate = null,
+  zoomPct = 100,
+  onZoomChange,
+  onRefresh,
+  onOpenRegistry,
+  onOpenDiagnostics,
+  onOpenAddGate,
+  onExportLogs,
+  isRefreshing,
+}: TopBarProps) {
+  const navigate = useNavigate();
+  const [healthOpen, setHealthOpen] = useState(false);
+
+  return (
+    <header className="relative z-30 flex items-center justify-between gap-4 px-5 pt-4 pb-2">
+      {/* Left Floating Brand Switcher */}
+      <div className="glass-panel-strong rounded-2xl px-3.5 py-2 flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 rounded-lg"
+        >
+          <span className="w-8 h-8 rounded-xl bg-slate-950 text-white flex items-center justify-center shadow-sm shrink-0">
+            <Video20Filled />
+          </span>
+          <span className="font-display font-semibold text-[15px] tracking-tight text-slate-900 whitespace-nowrap">
+            Turnstile ALPR
+          </span>
+        </button>
+
+        <Menu>
+          <MenuTrigger disableButtonEnhancement>
+            <button
+              type="button"
+              aria-label="Switch gate or view"
+              className="w-6 h-6 rounded-lg hover:bg-slate-900/5 flex items-center justify-center text-slate-600 cursor-pointer"
+            >
+              <ChevronDown16Regular />
+            </button>
+          </MenuTrigger>
+          <MenuPopover>
+            <MenuList>
+              <MenuItem onClick={() => navigate('/')}>Gate Directory Overview</MenuItem>
+              <MenuItem onClick={onOpenRegistry}>Vehicle Registry &amp; Sessions</MenuItem>
+              {onOpenDiagnostics && (
+                <MenuItem onClick={onOpenDiagnostics}>Pipeline Diagnostics &amp; Logs</MenuItem>
+              )}
+              {gates.map((g) => (
+                <MenuItem key={g.id} onClick={() => navigate(`/gates/${g.id}`)}>
+                  {g.code} — {g.name}
+                </MenuItem>
+              ))}
+            </MenuList>
+          </MenuPopover>
+        </Menu>
+      </div>
+
+      {/* Center Floating Telemetry / Directory Pill */}
+      {mode === 'directory' ? (
+        <div className="glass-panel-strong rounded-2xl px-5 py-2.5 hidden lg:flex items-center gap-2 text-[13px] text-slate-700 whitespace-nowrap">
+          <span className="font-medium text-slate-900">Gate Directory</span>
+          <span className="text-slate-400">•</span>
+          <span className="font-semibold text-slate-900 tabular-nums">
+            {summary?.totalGates ?? gates.length} Gates Connected
+          </span>
+          <span className="text-slate-500 tabular-nums">
+            ({summary?.activeGates ?? 0} Active · {summary?.maintenanceGates ?? 0} Maintenance ·{' '}
+            {summary?.offlineGates ?? 0} Offline)
+          </span>
+        </div>
+      ) : (
+        <div className="glass-panel-strong rounded-2xl px-4 py-1.5 hidden md:flex items-center gap-3 text-[13px] text-slate-700 whitespace-nowrap">
+          <span className="text-slate-600">
+            Recognition Rate:{' '}
+            <strong className="text-slate-950 font-mono-tabular">
+              {recognitionRate != null ? `${recognitionRate.toFixed(1)}%` : '—'}
+            </strong>
+          </span>
+          <span className="h-4 w-px bg-slate-900/12" />
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label="Zoom out stream"
+              onClick={() => onZoomChange?.(Math.max(75, zoomPct - 10))}
+              className="w-7 h-7 rounded-lg hover:bg-slate-900/8 flex items-center justify-center text-slate-700 cursor-pointer"
+            >
+              <Subtract16Regular />
+            </button>
+            <span className="px-2 py-1 rounded-lg bg-white/70 border border-slate-900/10 text-xs font-mono-tabular text-slate-900 min-w-[56px] text-center">
+              {zoomPct}%
+            </span>
+            <button
+              type="button"
+              aria-label="Zoom in stream"
+              onClick={() => onZoomChange?.(Math.min(150, zoomPct + 10))}
+              className="w-7 h-7 rounded-lg hover:bg-slate-900/8 flex items-center justify-center text-slate-700 cursor-pointer"
+            >
+              <Add16Regular />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Right Floating Utility Cluster */}
+      <div className="glass-panel-strong rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 shrink-0">
+        <Tooltip content="Refresh telemetry" relationship="label">
+          <Button
+            appearance="subtle"
+            size="small"
+            icon={<ArrowClockwise20Regular className={isRefreshing ? 'animate-spin' : ''} />}
+            onClick={onRefresh}
+            aria-label="Refresh telemetry"
+          />
+        </Tooltip>
+
+        <Tooltip content="Vehicle Registry &amp; Parking Sessions" relationship="label">
+          <Button
+            appearance="subtle"
+            size="small"
+            icon={<History20Regular />}
+            onClick={onOpenRegistry}
+            aria-label="Vehicle Registry and Sessions"
+          />
+        </Tooltip>
+
+        <Tooltip content="Operator Console" relationship="label">
+          <Button
+            appearance="subtle"
+            size="small"
+            icon={<Person20Regular />}
+            onClick={onOpenRegistry}
+            aria-label="Operator Registry"
+          />
+        </Tooltip>
+
+        {mode === 'directory' ? (
+          <Button
+            appearance="secondary"
+            size="small"
+            icon={<Add20Regular />}
+            onClick={onOpenAddGate}
+            className="!rounded-xl !bg-white/85 !border-slate-900/10 !text-slate-900 !font-medium whitespace-nowrap"
+          >
+            Add Gate
+          </Button>
+        ) : (
+          <Button
+            appearance="secondary"
+            size="small"
+            icon={<CloudArrowUp20Regular />}
+            onClick={onExportLogs}
+            className="!rounded-xl !bg-white/85 !border-slate-900/10 !text-slate-900 !font-medium whitespace-nowrap"
+          >
+            Export
+          </Button>
+        )}
+
+        <Popover open={healthOpen} onOpenChange={(_, data) => setHealthOpen(data.open)}>
+          <PopoverTrigger disableButtonEnhancement>
+            <Button
+              appearance="subtle"
+              size="small"
+              icon={<CloudCheckmark20Regular />}
+              aria-label="System storage and database status"
+            />
+          </PopoverTrigger>
+          <PopoverSurface className="!rounded-2xl !p-3.5 !min-w-[275px]">
+            <div className="space-y-2 text-xs">
+              <div className="font-display font-semibold text-slate-900 text-sm">
+                Infrastructure Status
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>Active DB Engine</span>
+                <span className="font-mono-tabular font-semibold text-slate-900 uppercase">
+                  {health?.dialect ?? '—'}
+                </span>
+              </div>
+              {health?.dbConnection?.host && (
+                <div className="flex justify-between text-slate-600">
+                  <span>DB Endpoint</span>
+                  <span className="font-mono-tabular text-slate-800">
+                    {health.dbConnection.host}:{health.dbConnection.port}
+                  </span>
+                </div>
+              )}
+              {health?.dbConnection?.pgError && (
+                <div className="rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[11px] text-amber-900">
+                  Postgres fallback: {health.dbConnection.pgError}
+                </div>
+              )}
+              <div className="flex justify-between text-slate-600">
+                <span>ALPR Engine</span>
+                <span className="font-mono-tabular text-slate-900">
+                  {health?.alprMode ?? '—'}
+                </span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>RustFS Object Store</span>
+                <span
+                  className={`font-medium ${
+                    health?.rustfsS3Connected ? 'text-emerald-700' : 'text-slate-700'
+                  }`}
+                >
+                  {health?.rustfsS3Connected ? 'S3 Connected' : 'Local S3 Mirror'}
+                </span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>Bucket</span>
+                <span className="font-mono-tabular text-slate-800 truncate max-w-[150px]">
+                  {health?.rustfsBucket ?? '—'}
+                </span>
+              </div>
+              <div className="flex justify-between text-slate-600">
+                <span>WebRTC Signaling</span>
+                <span className="font-mono-tabular text-slate-800 truncate max-w-[150px]">
+                  {health?.webrtcSignalingUrl || 'Not configured'}
+                </span>
+              </div>
+              {health?.circuitBreakerState && (
+                <div className="flex justify-between text-slate-600">
+                  <span>Inference Breaker</span>
+                  <span className="font-mono-tabular text-slate-900">
+                    {health.circuitBreakerState}
+                  </span>
+                </div>
+              )}
+              {onOpenDiagnostics && (
+                <Button
+                  appearance="secondary"
+                  size="small"
+                  className="!w-full !mt-1 !rounded-xl"
+                  onClick={() => {
+                    setHealthOpen(false);
+                    onOpenDiagnostics();
+                  }}
+                >
+                  Open Pipeline Diagnostics
+                </Button>
+              )}
+            </div>
+          </PopoverSurface>
+        </Popover>
+      </div>
+    </header>
+  );
+}
