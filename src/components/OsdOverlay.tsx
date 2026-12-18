@@ -5,6 +5,7 @@ import {
   Grid16Regular,
   TextAlignLeft16Regular,
 } from '@fluentui/react-icons';
+import { ChamferBox } from './ChamferBox';
 import type { BarrierState, BBox, DetectionLogRecord } from '../../shared/types';
 
 interface OsdOverlayProps {
@@ -103,65 +104,95 @@ export function OsdOverlay({
       {/* Center Frosted-Glass Callout Card */}
       <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2.5 pointer-events-auto">
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onInspectPlate}
-            className="glass-osd-pill rounded-xl px-4 py-2 text-white text-xs font-medium flex items-center gap-2 hover:bg-slate-400/50 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+          <ChamferBox
+            corners={{ tl: 8, tr: 10, br: 6, bl: 10 }}
+            borderColor="rgba(255,255,255,0.62)"
+            shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
+            className="glass-surface-pill"
           >
-            <span>License Plate</span>
-            <ChevronRight16Regular className="opacity-85" />
-          </button>
+            <button
+              type="button"
+              onClick={onInspectPlate}
+              className="px-4 py-2 text-white text-xs font-medium flex items-center gap-2 hover:bg-white/10 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+            >
+              <span>License Plate</span>
+              <ChevronRight16Regular className="opacity-85" />
+            </button>
+          </ChamferBox>
 
-          <button
-            type="button"
-            onClick={onInspectPlate}
-            aria-label="Inspect cropped license plate"
-            className="glass-osd-pill rounded-xl w-9 h-9 text-white flex items-center justify-center hover:bg-slate-400/50 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+          <ChamferBox
+            corners={{ tl: 7, tr: 7, br: 7, bl: 7 }}
+            borderColor="rgba(255,255,255,0.62)"
+            shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
+            className="glass-surface-pill"
           >
-            <Crop16Regular />
-          </button>
+            <button
+              type="button"
+              onClick={onInspectPlate}
+              aria-label="Inspect cropped license plate"
+              className="w-9 h-9 text-white flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+            >
+              <Crop16Regular />
+            </button>
+          </ChamferBox>
 
-          <button
-            type="button"
-            onClick={onToggleBarrier}
-            className={`glass-osd-pill rounded-xl px-4 py-2 text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] ${
-              isOpen
-                ? 'text-emerald-100 border-emerald-300/65'
-                : 'text-white hover:bg-slate-400/50'
-            }`}
+          <ChamferBox
+            corners={{ tl: 10, tr: 8, br: 10, bl: 6 }}
+            borderColor={isOpen ? 'rgba(110,231,183,0.72)' : 'rgba(255,255,255,0.62)'}
+            shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
+            className="glass-surface-pill"
           >
-            <span>Gate: {formatGatePill(barrierState)}</span>
-            <ChevronRight16Regular className="opacity-85" />
-          </button>
+            <button
+              type="button"
+              onClick={onToggleBarrier}
+              className={`px-4 py-2 text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)] ${
+                isOpen ? 'text-emerald-100' : 'text-white hover:bg-white/10'
+              }`}
+            >
+              <span>Gate: {formatGatePill(barrierState)}</span>
+              <ChevronRight16Regular className="opacity-85" />
+            </button>
+          </ChamferBox>
         </div>
 
         {detection && (
           <div className="flex flex-col items-start">
-            <div className="glass-osd-pill glass-tab-chamfer px-4 py-1.5 text-[11px] font-medium text-white/95 border-b-0 ml-2.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+            <ChamferBox
+              corners={{ tl: 8, tr: 14, br: 0, bl: 0 }}
+              borderColor="rgba(255,255,255,0.58)"
+              shadow="drop-shadow(0 6px 14px rgba(0,0,0,0.2))"
+              wrapperClassName="ml-2.5"
+              className="glass-surface-pill px-4 py-1.5 text-[11px] font-medium text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+            >
               ALPR Recognition
-            </div>
-            <div className="glass-osd-callout glass-chamfer rounded-2xl p-4 w-[228px] text-white space-y-3">
+            </ChamferBox>
+            <ChamferBox
+              corners={{ tl: 6, tr: 26, br: 8, bl: 12 }}
+              borderColor="rgba(255,255,255,0.52)"
+              shadow="drop-shadow(0 18px 34px rgba(0,0,0,0.34))"
+              className="glass-surface-smoked p-4 w-[228px] text-white space-y-3"
+            >
               <div className="text-xs font-display font-semibold text-white tracking-tight">
                 Detected Vehicle
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/14 border border-white/28 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
                   <Checkmark16Regular className="text-white shrink-0" />
                   <span className="font-mono-tabular truncate">Plate: {detection.plateNumber}</span>
                 </div>
 
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/14 border border-white/28 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
                   <Grid16Regular className="text-white shrink-0" />
                   <span className="truncate">Type: {detection.vehicleType}</span>
                 </div>
 
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/14 border border-white/28 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
                   <TextAlignLeft16Regular className="text-white shrink-0" />
                   <span className="truncate">Access: {detection.decisionStatus}</span>
                 </div>
               </div>
-            </div>
+            </ChamferBox>
           </div>
         )}
       </div>

@@ -24,6 +24,7 @@ import {
   Subtract16Regular,
   Video20Filled,
 } from '@fluentui/react-icons';
+import { ChamferBox } from './ChamferBox';
 import type { DirectorySummaryStats, GateRecord } from '../../shared/types';
 import type { HealthInfo } from '../lib/api';
 
@@ -64,13 +65,17 @@ export function TopBar({
   return (
     <header className="relative z-30 flex items-center justify-between gap-4 px-5 pt-4 pb-2">
       {/* Left Floating Brand Switcher */}
-      <div className="glass-panel-strong rounded-2xl px-3.5 py-2 flex items-center gap-3 shrink-0">
+      <ChamferBox
+        corners={{ tl: 6, tr: 6, br: 14, bl: 6 }}
+        wrapperClassName="shrink-0"
+        className="glass-surface-strong px-3 py-2 flex items-center gap-3"
+      >
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 rounded-lg"
+          className="flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-slate-900 rounded-md"
         >
-          <span className="w-8 h-8 rounded-xl bg-slate-950 text-white flex items-center justify-center shadow-sm shrink-0">
+          <span className="w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center shadow-sm shrink-0">
             <Video20Filled />
           </span>
           <span className="font-display font-semibold text-[15px] tracking-tight text-slate-900 whitespace-nowrap">
@@ -83,7 +88,7 @@ export function TopBar({
             <button
               type="button"
               aria-label="Switch gate or view"
-              className="w-6 h-6 rounded-lg hover:bg-slate-900/5 flex items-center justify-center text-slate-600 cursor-pointer"
+              className="w-6 h-6 rounded-md hover:bg-slate-900/5 flex items-center justify-center text-slate-600 cursor-pointer"
             >
               <ChevronDown16Regular />
             </button>
@@ -103,11 +108,15 @@ export function TopBar({
             </MenuList>
           </MenuPopover>
         </Menu>
-      </div>
+      </ChamferBox>
 
       {/* Center Floating Telemetry / Directory Pill */}
       {mode === 'directory' ? (
-        <div className="glass-panel-strong rounded-2xl px-5 py-2.5 hidden lg:flex items-center gap-2 text-[13px] text-slate-700 whitespace-nowrap">
+        <ChamferBox
+          corners={{ tl: 6, tr: 6, br: 14, bl: 14 }}
+          wrapperClassName="hidden lg:block"
+          className="glass-surface-strong px-5 py-2.5 flex items-center gap-2 text-[13px] text-slate-700 whitespace-nowrap"
+        >
           <span className="font-medium text-slate-900">Gate Directory</span>
           <span className="text-slate-400">•</span>
           <span className="font-semibold text-slate-900 tabular-nums">
@@ -117,9 +126,13 @@ export function TopBar({
             ({summary?.activeGates ?? 0} Active · {summary?.maintenanceGates ?? 0} Maintenance ·{' '}
             {summary?.offlineGates ?? 0} Offline)
           </span>
-        </div>
+        </ChamferBox>
       ) : (
-        <div className="glass-panel-strong rounded-2xl px-4 py-1.5 hidden md:flex items-center gap-3 text-[13px] text-slate-700 whitespace-nowrap">
+        <ChamferBox
+          corners={{ tl: 6, tr: 6, br: 14, bl: 14 }}
+          wrapperClassName="hidden md:block"
+          className="glass-surface-strong px-4 py-1.5 flex items-center gap-3 text-[13px] text-slate-700 whitespace-nowrap"
+        >
           <span className="text-slate-600">
             Recognition Rate:{' '}
             <strong className="text-slate-950 font-mono-tabular">
@@ -132,7 +145,7 @@ export function TopBar({
               type="button"
               aria-label="Zoom out stream"
               onClick={() => onZoomChange?.(Math.max(75, zoomPct - 10))}
-              className="w-7 h-7 rounded-lg hover:bg-slate-900/8 flex items-center justify-center text-slate-700 cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-700 cursor-pointer"
             >
               <Subtract16Regular />
             </button>
@@ -141,7 +154,7 @@ export function TopBar({
                 <button
                   type="button"
                   aria-label="Zoom presets"
-                  className="px-2 py-1 rounded-lg bg-white/55 hover:bg-white/75 border border-white/70 text-xs font-mono-tabular text-slate-900 min-w-[66px] inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  className="px-2 h-7 rounded-lg bg-white/50 hover:bg-white/75 border border-white/65 text-xs font-mono-tabular text-slate-900 min-w-[64px] inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>{zoomPct}%</span>
                   <ChevronDown16Regular className="w-3.5 h-3.5 text-slate-500" />
@@ -161,44 +174,51 @@ export function TopBar({
               type="button"
               aria-label="Zoom in stream"
               onClick={() => onZoomChange?.(Math.min(150, zoomPct + 10))}
-              className="w-7 h-7 rounded-lg hover:bg-slate-900/8 flex items-center justify-center text-slate-700 cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-700 cursor-pointer"
             >
               <Add16Regular />
             </button>
           </div>
-        </div>
+        </ChamferBox>
       )}
 
       {/* Right Floating Utility Cluster */}
-      <div className="glass-panel-strong rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 shrink-0">
+      <ChamferBox
+        corners={{ tl: 6, tr: 6, br: 12, bl: 12 }}
+        wrapperClassName="shrink-0"
+        className="glass-surface-strong px-2 py-1.5 flex items-center gap-1.5"
+      >
         <Tooltip content="Refresh telemetry" relationship="label">
-          <Button
-            appearance="subtle"
-            size="small"
-            icon={<ArrowClockwise20Regular className={isRefreshing ? 'animate-spin' : ''} />}
+          <button
+            type="button"
             onClick={onRefresh}
             aria-label="Refresh telemetry"
-          />
+            className="w-8 h-8 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+          >
+            <ArrowClockwise20Regular className={isRefreshing ? 'animate-spin' : ''} />
+          </button>
         </Tooltip>
 
         <Tooltip content="Vehicle Registry &amp; Parking Sessions" relationship="label">
-          <Button
-            appearance="subtle"
-            size="small"
-            icon={<History20Regular />}
+          <button
+            type="button"
             onClick={onOpenRegistry}
             aria-label="Vehicle Registry and Sessions"
-          />
+            className="w-8 h-8 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+          >
+            <History20Regular />
+          </button>
         </Tooltip>
 
         <Tooltip content="Operator Console" relationship="label">
-          <Button
-            appearance="subtle"
-            size="small"
-            icon={<Person20Regular />}
+          <button
+            type="button"
             onClick={onOpenRegistry}
             aria-label="Operator Registry"
-          />
+            className="w-8 h-8 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+          >
+            <Person20Regular />
+          </button>
         </Tooltip>
 
         {mode === 'directory' ? (
@@ -207,30 +227,30 @@ export function TopBar({
             size="small"
             icon={<Add20Regular />}
             onClick={onOpenAddGate}
-            className="!rounded-xl !bg-white/60 !border-white/75 !text-slate-900 !font-medium whitespace-nowrap"
+            className="!h-8 !rounded-lg !bg-white/55 hover:!bg-white/80 !border-white/75 !text-slate-900 !font-medium whitespace-nowrap"
           >
             Add Gate
           </Button>
         ) : (
-          <Button
-            appearance="secondary"
-            size="small"
-            icon={<CloudArrowUp20Regular />}
+          <button
+            type="button"
             onClick={onExportLogs}
-            className="!rounded-xl !bg-white/45 hover:!bg-white/70 !border-white/70 !text-slate-900 !font-medium whitespace-nowrap"
+            className="h-8 px-3 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 text-slate-900 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            Export
-          </Button>
+            <span>Export</span>
+            <CloudArrowUp20Regular className="w-4 h-4 text-slate-700" />
+          </button>
         )}
 
         <Popover open={healthOpen} onOpenChange={(_, data) => setHealthOpen(data.open)}>
           <PopoverTrigger disableButtonEnhancement>
-            <Button
-              appearance="subtle"
-              size="small"
-              icon={<CloudCheckmark20Regular />}
+            <button
+              type="button"
               aria-label="System storage and database status"
-            />
+              className="w-8 h-8 rounded-lg bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            >
+              <CloudCheckmark20Regular />
+            </button>
           </PopoverTrigger>
           <PopoverSurface className="!rounded-2xl !p-3.5 !min-w-[275px]">
             <div className="space-y-2 text-xs">
@@ -308,7 +328,7 @@ export function TopBar({
             </div>
           </PopoverSurface>
         </Popover>
-      </div>
+      </ChamferBox>
     </header>
   );
 }

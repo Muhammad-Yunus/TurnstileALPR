@@ -71,6 +71,24 @@ h4,
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
 }
 
+.glass-surface-strong {
+  background: rgba(240, 244, 248, 0.72);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+}
+
+.glass-surface-smoked {
+  background: rgba(74, 83, 95, 0.52);
+  backdrop-filter: blur(22px) saturate(110%);
+  -webkit-backdrop-filter: blur(22px) saturate(110%);
+}
+
+.glass-surface-pill {
+  background: rgba(128, 138, 152, 0.42);
+  backdrop-filter: blur(18px) saturate(110%);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+}
+
 .glass-chamfer {
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
 }
