@@ -158,7 +158,7 @@ export function GateDirectory() {
     <div className="relative min-h-screen w-full overflow-x-hidden flex flex-col">
       {/* Full-bleed Architectural Background Asset */}
       <img
-        src="/assets/aistudio/1797556388842_7a43dba0.jpg"
+        src="/src/assets/images/canopy_backdrop.jpg"
         alt="Smart ALPR barrier gate canopy backdrop"
         referrerPolicy="no-referrer"
         className="fixed inset-0 w-full h-full object-cover select-none pointer-events-none"

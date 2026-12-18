@@ -491,6 +491,7 @@ export function createApiRouter(): express.Router {
         'Cache-Control': 'no-cache, no-store, must-revalidate',
         Connection: 'keep-alive',
       });
+      res.flushHeaders();
 
       let cleaned = false;
       let drainSkips = 0;

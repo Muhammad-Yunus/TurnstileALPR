@@ -80,6 +80,8 @@ export function WebRtcPlayer({
     };
   }, [gate.id, gate.webrtcUrl]);
 
+  const [mjpegLoaded, setMjpegLoaded] = useState(false);
+
   const formattedClock = `${clock.getFullYear()}-${String(clock.getMonth() + 1).padStart(
     2,
     '0'
@@ -88,12 +90,16 @@ export function WebRtcPlayer({
   })}`;
 
   const showLiveMjpeg = !webrtcActive && rtspConnected && gate.status === 'ONLINE';
-  const showLastCapture = !webrtcActive && !showLiveMjpeg && Boolean(activeFrameUrl);
+  const showLastCapture = !webrtcActive && Boolean(activeFrameUrl);
+
+  useEffect(() => {
+    setMjpegLoaded(false);
+  }, [gate.id, showLiveMjpeg]);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-slate-950">
       <div
-        className="w-full h-full transition-transform duration-200 ease-out"
+        className="w-full h-full transition-transform duration-200 ease-out relative"
         style={{ transform: `scale(${zoomPct / 100})` }}
       >
         <video
@@ -104,21 +110,24 @@ export function WebRtcPlayer({
           className={`w-full h-full object-cover ${webrtcActive ? 'block' : 'hidden'}`}
         />
 
-        {showLiveMjpeg && (
-          <img
-            src={`/api/streams/${gate.id}/mjpeg`}
-            alt={`${gate.code} ${gate.name} live RTSP stream`}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
-          />
-        )}
-
         {showLastCapture && (
           <img
             src={activeFrameUrl}
             alt={`${gate.code} latest captured RustFS frame`}
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover brightness-90"
+            className={`w-full h-full object-cover ${showLiveMjpeg ? '' : 'brightness-90'}`}
+          />
+        )}
+
+        {showLiveMjpeg && (
+          <img
+            src={`/api/streams/${gate.id}/mjpeg`}
+            alt={`${gate.code} ${gate.name} live RTSP stream`}
+            referrerPolicy="no-referrer"
+            onLoad={() => setMjpegLoaded(true)}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-200 ${
+              mjpegLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         )}
 

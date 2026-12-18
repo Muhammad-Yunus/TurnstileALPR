@@ -52,6 +52,12 @@ function cropFromDecoded(decoded, bbox, minW, minH, quality) {
 parentPort?.on('message', (task) => {
   const { id, type, gateId, jpegBytes } = task;
   try {
+    if (type === 'resetGate') {
+      prevLumaByGate.delete(gateId);
+      parentPort.postMessage({ id, ok: true, result: true });
+      return;
+    }
+
     const buf = Buffer.isBuffer(jpegBytes) ? jpegBytes : Buffer.from(jpegBytes);
     const decoded = jpeg.decode(buf, { useTArray: true });
 
