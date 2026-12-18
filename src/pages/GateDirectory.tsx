@@ -258,8 +258,11 @@ export function GateDirectory() {
 
                 <div className="space-y-3 px-1">
                   <div>
-                    <div className="text-xs text-slate-600">Total Reads Today</div>
-                    <div className="mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <span>Total Reads Today</span>
+                    </div>
+                    <div className="mt-0.5 pl-3">
                       <div className="font-display font-semibold text-sm text-slate-950 tabular-nums">
                         {(summary?.totalReadsToday ?? 0).toLocaleString()} vehicles
                       </div>
@@ -273,8 +276,11 @@ export function GateDirectory() {
                   </div>
 
                   <div>
-                    <div className="text-xs text-slate-600">Avg. Process Time</div>
-                    <div className="mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
+                      <span>Avg. Process Time</span>
+                    </div>
+                    <div className="mt-0.5 pl-3">
                       <div className="font-display font-semibold text-sm text-slate-950 tabular-nums">
                         {summary?.avgProcessTimeMs ?? 0} ms
                       </div>
@@ -283,8 +289,11 @@ export function GateDirectory() {
                   </div>
 
                   <div>
-                    <div className="text-xs text-slate-600">Active Alarms</div>
-                    <div className="mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                      <span>Active Alarms</span>
+                    </div>
+                    <div className="mt-0.5 pl-3">
                       <div className="font-display font-semibold text-sm text-slate-950 tabular-nums">
                         {summary?.activeAlarms ?? 0} pending
                       </div>
@@ -293,8 +302,11 @@ export function GateDirectory() {
                   </div>
 
                   <div>
-                    <div className="text-xs text-slate-600">Online Gate Ratio</div>
-                    <div className="mt-0.5">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-700">
+                      <span className="w-1.5 h-1.5 rounded-full bg-slate-600 shrink-0" />
+                      <span>Online Gate Ratio</span>
+                    </div>
+                    <div className="mt-0.5 pl-3">
                       <div className="font-display font-semibold text-sm text-slate-950 tabular-nums">
                         {(summary?.systemUptimePct ?? 0).toFixed(2)}%
                       </div>

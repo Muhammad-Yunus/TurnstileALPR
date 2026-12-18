@@ -153,22 +153,31 @@ export function WebRtcPlayer({
       <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 via-black/20 to-transparent pointer-events-none" />
 
       {/* Overhead Stream Telemetry Banner */}
-      <div className="absolute top-[70px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-        <div className="px-4 py-1 rounded-lg bg-slate-950/55 backdrop-blur-xs text-white/95 font-mono-tabular text-[12px] tracking-wide flex items-center gap-2 whitespace-nowrap shadow-xs">
+      <div className="absolute top-[74px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
+        <div className="px-3 py-0.5 text-white/95 font-mono-tabular text-[12px] tracking-wider flex items-center gap-2 whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
           <span>
             CAM {String(gate.id).padStart(2, '0')} - {gate.name}
           </span>
-          <span className="opacity-50">|</span>
+          <span className="opacity-65">|</span>
           <span>
             {webrtcActive && streamMode === 'whep'
               ? 'WEBRTC LIVE'
               : showLiveMjpeg
-                ? `RTSP LIVE · ${measuredFps} FPS`
+                ? `ALPR LIVE · ${measuredFps} FPS`
                 : showLastCapture
-                  ? 'LAST CAPTURE'
+                  ? 'ALPR CAPTURE'
                   : 'RTSP OFFLINE'}
           </span>
-          <span className="opacity-50">|</span>
+          <span className="opacity-65">|</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span>REC</span>
+            <span
+              className={`w-2 h-2 rounded-full ${
+                webrtcActive || showLiveMjpeg ? 'bg-rose-500 animate-pulse' : 'bg-rose-500/80'
+              }`}
+            />
+          </span>
+          <span className="opacity-65">|</span>
           <span>{formattedClock}</span>
         </div>
       </div>

@@ -134,17 +134,20 @@ export function GateCard({ gate, onOpenDashboard }: GateCardProps) {
       {/* Telemetry Readout */}
       <div className="space-y-1 text-[12px] text-slate-700 leading-tight py-0.5">
         <div className="flex items-center gap-2 truncate">
-          <span className="text-slate-500">ALPR OCR:</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+          <span className="text-slate-600">ALPR OCR:</span>
           <span className="font-medium text-slate-900 tabular-nums">{ocrText}</span>
         </div>
         <div className="flex items-center gap-2 truncate">
-          <span className="text-slate-500">Barrier:</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+          <span className="text-slate-600">Barrier:</span>
           <span className="font-medium text-slate-900">
             {formatBarrierLabel(gate.barrierState)}
           </span>
         </div>
         <div className="flex items-center gap-2 truncate">
-          <span className="text-slate-500 shrink-0">Last Read:</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
+          <span className="text-slate-600 shrink-0">Last Read:</span>
           <span className="font-medium text-slate-900 truncate tabular-nums">
             {gate.lastPlate ? (
               <>
@@ -167,7 +170,7 @@ export function GateCard({ gate, onOpenDashboard }: GateCardProps) {
         onClick={() => onOpenDashboard(gate.id)}
         icon={<ArrowRight16Regular />}
         iconPosition="after"
-        className="!w-full !rounded-xl !bg-white/80 hover:!bg-white !border-slate-900/10 !text-slate-900 !font-medium !h-9"
+        className="!w-full !rounded-xl !bg-white/75 hover:!bg-white/95 !border-white/70 !text-slate-900 !font-medium !h-9"
       >
         Open Dashboard
       </Button>

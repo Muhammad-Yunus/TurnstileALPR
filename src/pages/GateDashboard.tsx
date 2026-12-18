@@ -4,7 +4,6 @@ import {
   Button,
   Input,
   Select,
-  Slider,
   Spinner,
   Tooltip,
 } from '@fluentui/react-components';
@@ -15,6 +14,7 @@ import {
   ChevronDown16Regular,
   ChevronLeft16Regular,
   ChevronRight16Regular,
+  ChevronUp16Regular,
   Crop20Regular,
   Eye20Regular,
   EyeOff20Regular,
@@ -58,6 +58,62 @@ function parseTelemetry(json: string | null | undefined): VehicleTelemetry | nul
   } catch {
     return null;
   }
+}
+
+function GlassBarSlider({
+  label,
+  valueText,
+  min,
+  max,
+  step,
+  value,
+  onChange,
+  onCommit,
+}: {
+  label: string;
+  valueText: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  onChange: (next: number) => void;
+  onCommit: (next: number) => void;
+}) {
+  const pct = Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100));
+  const trackPct = pct * 0.72;
+  return (
+    <div className="space-y-1.5">
+      <div className="text-[11px] font-medium text-slate-700">{label}</div>
+      <div className="relative h-6 rounded-lg bg-slate-900/10 border border-white/65 overflow-hidden select-none">
+        <div
+          className="absolute inset-y-0 left-0 bg-white/75 border-r border-slate-900/15 transition-[width] duration-75"
+          style={{ width: `${trackPct}%` }}
+        />
+        <div
+          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center gap-[2px] pointer-events-none"
+          style={{ left: `clamp(10px, ${trackPct}%, calc(100% - 54px))` }}
+        >
+          <span className="w-[1.5px] h-2.5 rounded-full bg-slate-700" />
+          <span className="w-[1.5px] h-2.5 rounded-full bg-slate-700" />
+        </div>
+        <span className="relative z-10 h-full px-2.5 flex items-center justify-end text-[11px] font-mono-tabular font-semibold text-slate-900 pointer-events-none">
+          {valueText}
+        </span>
+        <input
+          type="range"
+          aria-label={label}
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          onPointerUp={() => onCommit(value)}
+          onKeyUp={() => onCommit(value)}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20"
+        />
+      </div>
+    </div>
+  );
 }
 
 export function GateDashboard() {
@@ -398,15 +454,15 @@ export function GateDashboard() {
       />
 
       {/* Left Floating OSD Panel */}
-      <aside className="fixed left-5 top-[72px] bottom-5 w-[268px] z-20 flex flex-col">
-        <div className="flex items-end gap-1 px-1">
+      <aside className="fixed left-5 top-[72px] bottom-5 w-[264px] z-20 flex flex-col">
+        <div className="flex items-end gap-1 px-0.5">
           <button
             type="button"
             onClick={() => setLeftTab('live')}
             className={`px-3.5 py-1.5 rounded-t-xl text-xs font-medium transition-colors cursor-pointer ${
               leftTab === 'live'
                 ? 'glass-panel-strong text-slate-950 border-b-0'
-                : 'bg-white/45 text-slate-800 hover:bg-white/65'
+                : 'bg-white/35 backdrop-blur-md text-slate-800 hover:bg-white/55 border border-white/40 border-b-0'
             }`}
           >
             Live Feed
@@ -417,24 +473,27 @@ export function GateDashboard() {
             className={`px-3.5 py-1.5 rounded-t-xl text-xs font-medium transition-colors cursor-pointer ${
               leftTab === 'logs'
                 ? 'glass-panel-strong text-slate-950 border-b-0'
-                : 'bg-white/45 text-slate-800 hover:bg-white/65'
+                : 'bg-white/35 backdrop-blur-md text-slate-800 hover:bg-white/55 border border-white/40 border-b-0'
             }`}
           >
             Vehicle Logs
           </button>
         </div>
 
-        <div className="glass-panel-strong rounded-2xl rounded-tl-none p-3.5 flex-1 flex flex-col min-h-0 gap-3.5">
+        <div className="glass-panel-strong glass-chamfer rounded-2xl rounded-tl-none p-3.5 flex-1 flex flex-col min-h-0 gap-3">
           <div className="space-y-2.5 shrink-0">
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
               <span>Camera Stream</span>
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="text-[11px] font-normal text-slate-600 hover:text-slate-950 flex items-center gap-1 cursor-pointer"
-              >
-                <ArrowLeft16Regular /> Directory
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="text-[11px] font-normal text-slate-600 hover:text-slate-950 flex items-center gap-1 cursor-pointer"
+                >
+                  <ArrowLeft16Regular /> Directory
+                </button>
+                <ChevronUp16Regular className="text-slate-600" />
+              </div>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -444,7 +503,7 @@ export function GateDashboard() {
                 value={plateSearch}
                 onChange={(_, d) => setPlateSearch(d.value)}
                 contentBefore={<Search16Regular className="text-slate-500" />}
-                className="!flex-1 !rounded-xl !bg-white/80"
+                className="!flex-1 !rounded-xl !bg-white/60"
               />
               <Tooltip content="Run ALPR on RTSP ring buffer" relationship="label">
                 <Button
@@ -452,7 +511,7 @@ export function GateDashboard() {
                   appearance="secondary"
                   icon={<ChevronDown16Regular />}
                   onClick={() => void handleTriggerAlpr()}
-                  className="!rounded-xl !bg-white/80"
+                  className="!rounded-xl !bg-white/60"
                 />
               </Tooltip>
             </div>
@@ -549,10 +608,10 @@ export function GateDashboard() {
                       key={det.id}
                       type="button"
                       onClick={() => setSelectedDetection(det)}
-                      className={`w-full text-left rounded-xl px-2.5 py-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`w-full text-left rounded-xl px-2.5 py-1.5 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                         isSelected
-                          ? 'bg-white/90 shadow-xs border border-slate-900/10'
-                          : 'hover:bg-white/55'
+                          ? 'bg-white/75 shadow-xs border border-white/80'
+                          : 'hover:bg-white/40'
                       }`}
                     >
                       <div className="min-w-0 space-y-0.5">
@@ -650,83 +709,80 @@ export function GateDashboard() {
           </Tooltip>
         </div>
 
-        <aside className="glass-panel-strong rounded-2xl p-4 w-[264px] h-full overflow-y-auto glass-scrollbar flex flex-col gap-4">
+        <aside className="glass-panel-strong glass-chamfer rounded-2xl p-4 w-[258px] h-full overflow-y-auto glass-scrollbar flex flex-col gap-3">
           {/* Vehicle Metrics */}
-          <div className="space-y-3">
-            <div className="text-xs font-display font-semibold text-slate-900">
-              Vehicle Metrics
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
+              <span>Vehicle Metrics</span>
+              <ChevronUp16Regular className="text-slate-600" />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="text-[11px] font-medium text-slate-600">Plate Position</div>
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `X ${activeTelemetry.platePosition.x}` : '—'}
                   </div>
-                  <div className="text-[10px] text-slate-500">Width</div>
+                  <div className="text-[10px] text-slate-600">Width</div>
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `Y ${activeTelemetry.platePosition.y}` : '—'}
                   </div>
-                  <div className="text-[10px] text-slate-500">Height</div>
+                  <div className="text-[10px] text-slate-600">Height</div>
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `Z ${activeTelemetry.platePosition.z}` : '—'}
                   </div>
-                  <div className="text-[10px] text-slate-500">Depth</div>
+                  <div className="text-[10px] text-slate-600">Depth</div>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-2">
-              <div className="text-[11px] font-medium text-slate-600">Confidence &amp; Timing</div>
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
-                  <div className="text-[10px] text-slate-500">Score</div>
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-medium text-slate-600">Confidence</div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-600">Score</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeDet ? `${(activeDet.ocrConfidence * 100).toFixed(1)}%` : '—'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
-                  <div className="text-[10px] text-slate-500">Match</div>
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-600">Match</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `${activeTelemetry.matchScore}%` : '—'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
-                  <div className="text-[10px] text-slate-500">Speed</div>
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-600">Speed</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `${activeTelemetry.speedKmh} km/h` : '—'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5">
-                  <div className="text-[10px] text-slate-500">Latency</div>
-                  <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
-                    {activeDet ? `${activeDet.latencyMs} ms` : '—'}
-                  </div>
-                </div>
               </div>
-              {activeTelemetry?.traceId && (
-                <div className="text-[10px] font-mono-tabular text-slate-500 flex justify-between px-0.5">
-                  <span>{activeTelemetry.inferencePath || 'alpr'}</span>
-                  <span>{activeTelemetry.traceId}</span>
+              {activeDet && (
+                <div className="text-[10px] font-mono-tabular text-slate-600 flex justify-between px-0.5">
+                  <span>
+                    {activeDet.latencyMs}ms · {activeTelemetry?.inferencePath || 'alpr'}
+                  </span>
+                  <span>{activeTelemetry?.traceId || ''}</span>
                 </div>
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="text-[11px] font-medium text-slate-600">Dimensions</div>
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
                   {activeTelemetry ? `L ${activeTelemetry.dimensions.lengthM}m` : '—'}
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
                   {activeTelemetry ? `W ${activeTelemetry.dimensions.widthM}m` : '—'}
                 </div>
-                <div className="rounded-lg bg-white/70 border border-white/80 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
                   {activeTelemetry ? `H ${activeTelemetry.dimensions.heightM}m` : '—'}
                 </div>
               </div>
@@ -736,7 +792,7 @@ export function GateDashboard() {
           <div className="h-px bg-slate-900/10" />
 
           {/* Vehicle Classification */}
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             <div className="text-xs font-display font-semibold text-slate-900">
               Vehicle Classification
             </div>
@@ -744,7 +800,7 @@ export function GateDashboard() {
               size="small"
               value={colorCategory}
               onChange={(_, d) => setColorCategory(d.value)}
-              className="!w-full"
+              className="!w-full !bg-white/55"
             >
               <option value="Vehicle Color">Vehicle Color</option>
               <option value="Chassis Silhouette">
@@ -752,84 +808,63 @@ export function GateDashboard() {
               </option>
             </Select>
 
-            <div className="flex items-center gap-2 rounded-xl bg-white/75 border border-white/85 px-2.5 py-2">
-              <span
-                className="w-4 h-4 rounded border border-slate-300 shrink-0"
-                style={{ backgroundColor: activeDet?.vehicleColorHex ?? 'transparent' }}
-              />
-              <span className="font-mono-tabular text-xs font-medium text-slate-900 flex-1">
-                {activeDet?.vehicleColorHex ?? '—'}
-              </span>
-              <span className="font-mono-tabular text-xs text-slate-600">
+            <div className="flex items-stretch gap-1.5">
+              <div className="flex items-center gap-2 rounded-xl bg-white/50 border border-white/70 px-2.5 py-1.5 flex-1 min-w-0">
+                <span
+                  className="w-4 h-4 rounded border border-slate-400/50 shrink-0"
+                  style={{ backgroundColor: activeDet?.vehicleColorHex ?? 'transparent' }}
+                />
+                <span className="font-mono-tabular text-xs font-medium text-slate-900 truncate">
+                  {activeDet?.vehicleColorHex ?? '—'}
+                </span>
+              </div>
+              <div className="rounded-xl bg-white/50 border border-white/70 px-2.5 py-1.5 flex items-center font-mono-tabular text-xs font-medium text-slate-700 shrink-0">
                 {activeTelemetry ? `${activeTelemetry.colorConfidence}%` : '—'}
-              </span>
+              </div>
             </div>
           </div>
 
           <div className="h-px bg-slate-900/10" />
 
           {/* Gate & Access Live Sliders */}
-          <div className="space-y-3">
-            <div className="text-xs font-display font-semibold text-slate-900">
-              Gate &amp; Access
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
+              <span>Gate &amp; Access</span>
+              <ChevronUp16Regular className="text-slate-600" />
             </div>
 
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-slate-700">
-                <span>Barrier Hold Delay</span>
-                <span className="font-mono-tabular font-semibold text-slate-950">
-                  {holdDelay.toFixed(1)} s
-                </span>
-              </div>
-              <Slider
-                size="small"
-                min={1}
-                max={15}
-                step={0.5}
-                value={holdDelay}
-                onChange={(_, d) => setHoldDelay(d.value)}
-                onPointerUp={() => void handlePersistSlider({ barrierHoldDelay: holdDelay })}
-                className="!w-full"
-              />
-            </div>
+            <GlassBarSlider
+              label="Barrier Hold Delay"
+              valueText={`${holdDelay.toFixed(1)} s`}
+              min={1}
+              max={15}
+              step={0.5}
+              value={holdDelay}
+              onChange={setHoldDelay}
+              onCommit={(v) => void handlePersistSlider({ barrierHoldDelay: v })}
+            />
 
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-slate-700">
-                <span>OCR Confidence Min</span>
-                <span className="font-mono-tabular font-semibold text-slate-950">
-                  {ocrMin.toFixed(3)}
-                </span>
-              </div>
-              <Slider
-                size="small"
-                min={0.5}
-                max={0.99}
-                step={0.01}
-                value={ocrMin}
-                onChange={(_, d) => setOcrMin(d.value)}
-                onPointerUp={() => void handlePersistSlider({ ocrConfidenceMin: ocrMin })}
-                className="!w-full"
-              />
-            </div>
+            <GlassBarSlider
+              label="OCR Confidence Min"
+              valueText={ocrMin.toFixed(3)}
+              min={0.5}
+              max={0.99}
+              step={0.01}
+              value={ocrMin}
+              onChange={setOcrMin}
+              onCommit={(v) => void handlePersistSlider({ ocrConfidenceMin: v })}
+            />
 
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px] text-slate-700">
-                <span>Auto-Open Threshold</span>
-                <span className="font-mono-tabular font-semibold text-slate-950">
-                  {autoOpenMin.toFixed(3)}
-                </span>
-              </div>
-              <Slider
-                size="small"
-                min={0.5}
-                max={0.99}
-                step={0.01}
-                value={autoOpenMin}
-                onChange={(_, d) => setAutoOpenMin(d.value)}
-                onPointerUp={() => void handlePersistSlider({ autoOpenThreshold: autoOpenMin })}
-                className="!w-full"
-              />
-            </div>
+            <GlassBarSlider
+              label="Auto-Open Threshold"
+              valueText={autoOpenMin.toFixed(3)}
+              min={0.5}
+              max={0.99}
+              step={0.01}
+              value={autoOpenMin}
+              onChange={setAutoOpenMin}
+              onCommit={(v) => void handlePersistSlider({ autoOpenThreshold: v })}
+            />
           </div>
 
           {statusBanner && (

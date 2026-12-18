@@ -31,7 +31,7 @@ Frosted-glass (`backdrop-filter: blur`) fleet overview featuring real-time gate 
 ![Gate Directory Overview](./docs/gate-directory.png)
 
 ### 2. Live Gate Control & OSD Dashboard (`/gates/:id`)
-Full-bleed live WebRTC WHEP / FFmpeg RTSP video canvas layered beneath translucent telemetry HUD panels: real-time SVG vehicle & license plate bounding boxes, `[ALPR]` recognition callout, RustFS full-frame & plate ROI strip, detection event feed, calibration sliders, and manual barrier controls.
+Full-bleed live WebRTC WHEP / FFmpeg RTSP video canvas with an overhead `ALPR LIVE` telemetry strip layered beneath frosted translucent HUD panels: real-time SVG vehicle & cyan plate bounding boxes, bracketed `[ALPR: PLATE | CONF]` tag, smoked frosted-glass `Detected Vehicle` callout, 4-tile live RTSP & RustFS plate ROI preview grid, detection event feed, frosted bar calibration sliders (`Barrier Hold Delay`, `OCR Confidence Min`, `Auto-Open Threshold`), and manual Modbus barrier dock.
 
 ![Live Gate Control & OSD Dashboard](./docs/gate-dashboard.png)
 
