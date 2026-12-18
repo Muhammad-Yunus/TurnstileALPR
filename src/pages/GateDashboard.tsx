@@ -7,7 +7,6 @@ import {
 } from '@fluentui/react-components';
 import {
   Add16Regular,
-  ArrowLeft16Regular,
   ArrowSwap16Regular,
   Camera20Regular,
   ChevronDown16Regular,
@@ -84,9 +83,9 @@ function GlassBarSlider({
   return (
     <div className="space-y-1.5">
       <div className="text-[11px] font-medium text-slate-700">{label}</div>
-      <div className="relative h-7 rounded-lg bg-slate-900/12 border border-white/60 overflow-hidden select-none">
+      <div className="relative h-7 rounded-lg bg-slate-900/10 border border-white/65 overflow-hidden select-none">
         <div
-          className="absolute inset-y-0 left-0 bg-white/75 border-r border-slate-900/12 transition-[width] duration-75"
+          className="absolute inset-y-0 left-0 bg-white/85 border-r border-slate-900/12 transition-[width] duration-75"
           style={{ width: `${trackPct}%` }}
         />
         <div
@@ -453,11 +452,12 @@ export function GateDashboard() {
         isRefreshing={refreshing}
       />
 
-      {/* Left Floating OSD Panel (Chamfered Tabs + 2 Interlocking Chamfered Cards) */}
-      <aside className="fixed left-5 top-[72px] bottom-5 w-[262px] z-20 flex flex-col">
+      {/* Left Floating OSD Panel (Filleted Chamfered Tabs + 2 Interlocking Cards) */}
+      <aside className="fixed left-5 top-[72px] max-h-[calc(100vh-112px)] w-[262px] z-20 flex flex-col">
         <div className="flex items-end gap-1.5">
           <ChamferBox
-            corners={{ tl: 7, tr: 12, br: 0, bl: 0 }}
+            corners={{ tl: 0, tr: 14, br: -1, bl: -1 }}
+            radius={9}
             shadow="drop-shadow(0 4px 10px rgba(15,23,42,0.08))"
             borderColor={leftTab === 'live' ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.62)'}
             className={
@@ -478,7 +478,8 @@ export function GateDashboard() {
           </ChamferBox>
 
           <ChamferBox
-            corners={{ tl: 7, tr: 12, br: 0, bl: 0 }}
+            corners={{ tl: 0, tr: 14, br: -1, bl: -1 }}
+            radius={9}
             shadow="drop-shadow(0 4px 10px rgba(15,23,42,0.08))"
             borderColor={leftTab === 'logs' ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.62)'}
             className={
@@ -499,25 +500,16 @@ export function GateDashboard() {
           </ChamferBox>
         </div>
 
-        <div className="flex-1 flex flex-col min-h-0 gap-2">
+        <div className="flex-1 flex flex-col min-h-0 gap-1.5">
           {/* Card 1: Camera Stream */}
           <ChamferBox
-            corners={{ tl: 0, tr: 24, br: 20, bl: 10 }}
+            corners={{ tl: -1, tr: 24, br: 22, bl: 0 }}
+            radius={13}
             className="glass-surface-strong p-3.5 space-y-2.5"
           >
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
               <span>Camera Stream</span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate('/')}
-                  title="Return to Gate Directory"
-                  className="text-[11px] font-normal text-slate-600 hover:text-slate-950 flex items-center cursor-pointer"
-                >
-                  <ArrowLeft16Regular />
-                </button>
-                <ChevronUp16Regular className="text-slate-600" />
-              </div>
+              <ChevronUp16Regular className="text-slate-600" />
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -607,9 +599,10 @@ export function GateDashboard() {
 
           {/* Card 2: Detections Feed */}
           <ChamferBox
-            corners={{ tl: 10, tr: 20, br: 18, bl: 12 }}
-            wrapperClassName="flex-1 min-h-0 flex flex-col"
-            className="glass-surface-strong p-3.5 flex-1 flex flex-col min-h-0"
+            corners={{ tl: 0, tr: 22, br: 0, bl: 0 }}
+            radius={13}
+            wrapperClassName="min-h-0 flex flex-col"
+            className="glass-surface-strong p-3.5 flex flex-col min-h-0"
           >
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900 mb-2 shrink-0">
               <span>{leftTab === 'live' ? 'Detections' : 'All Vehicle Logs'}</span>
@@ -674,10 +667,11 @@ export function GateDashboard() {
         </div>
       </aside>
 
-      {/* Right Floating Telemetry & Calibration Cards (3 Interlocking Chamfered Plates) + Tool Strip */}
-      <div className="fixed right-5 top-[72px] bottom-5 z-20 flex items-start gap-2.5">
+      {/* Right Floating Telemetry & Calibration Cards (3 Interlocking Filleted Plates) + Tool Strip */}
+      <div className="fixed right-5 top-[72px] max-h-[calc(100vh-112px)] z-20 flex items-start gap-2.5">
         <ChamferBox
-          corners={{ tl: 8, tr: 8, br: 8, bl: 8 }}
+          corners={{ tl: 0, tr: 0, br: 0, bl: 0 }}
+          radius={11}
           wrapperClassName="mt-0.5"
           className="glass-surface-strong p-1.5 flex flex-col items-center gap-1.5"
         >
@@ -686,10 +680,10 @@ export function GateDashboard() {
               type="button"
               onClick={() => setShowBboxes((v) => !v)}
               aria-label="Toggle bounding boxes"
-              className={`w-8 h-8 rounded-[7px] flex items-center justify-center cursor-pointer transition-colors ${
+              className={`w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
                 showBboxes
                   ? 'bg-slate-950 text-white'
-                  : 'text-slate-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:bg-white/55'
               }`}
             >
               <Crop20Regular />
@@ -701,7 +695,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => setOsdVisible((v) => !v)}
               aria-label="Toggle OSD visibility"
-              className="w-8 h-8 rounded-[7px] hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-lg hover:bg-white/55 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               {osdVisible ? <Eye20Regular /> : <EyeOff20Regular />}
             </button>
@@ -712,7 +706,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => navigate('/')}
               aria-label="Back to Gate Directory"
-              className="w-8 h-8 rounded-[7px] hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-lg hover:bg-white/55 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <Grid20Regular />
             </button>
@@ -723,7 +717,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => setRegistryOpen(true)}
               aria-label="Open Vehicle Registry"
-              className="w-8 h-8 rounded-[7px] hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-lg hover:bg-white/55 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <History20Regular />
             </button>
@@ -734,17 +728,18 @@ export function GateDashboard() {
               type="button"
               onClick={() => void handleBarrierCommand('MANUAL_HOLD')}
               aria-label="Set barrier to manual hold"
-              className="w-8 h-8 rounded-[7px] hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-lg hover:bg-white/55 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <LockClosed20Regular />
             </button>
           </Tooltip>
         </ChamferBox>
 
-        <aside className="w-[260px] h-full overflow-y-auto glass-scrollbar flex flex-col gap-2">
+        <aside className="w-[260px] max-h-[calc(100vh-112px)] overflow-y-auto glass-scrollbar flex flex-col gap-1.5">
           {/* Card 1: Vehicle Metrics */}
           <ChamferBox
-            corners={{ tl: 8, tr: 24, br: 8, bl: 18 }}
+            corners={{ tl: 0, tr: 24, br: 0, bl: 18 }}
+            radius={13}
             className="glass-surface-strong p-3.5 space-y-2.5"
           >
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
@@ -818,7 +813,8 @@ export function GateDashboard() {
 
           {/* Card 2: Vehicle Classification */}
           <ChamferBox
-            corners={{ tl: 18, tr: 8, br: 8, bl: 18 }}
+            corners={{ tl: 18, tr: 0, br: 0, bl: 18 }}
+            radius={13}
             className="glass-surface-strong p-3.5 space-y-2"
           >
             <div className="text-xs font-display font-semibold text-slate-900">
@@ -858,9 +854,10 @@ export function GateDashboard() {
 
           {/* Card 3: Gate & Access Live Sliders */}
           <ChamferBox
-            corners={{ tl: 18, tr: 16, br: 12, bl: 12 }}
-            wrapperClassName="flex-1 min-h-0 flex flex-col"
-            className="glass-surface-strong p-3.5 space-y-2.5 flex-1"
+            corners={{ tl: 18, tr: 18, br: 0, bl: 0 }}
+            radius={13}
+            wrapperClassName="flex flex-col"
+            className="glass-surface-strong p-3.5 space-y-2.5"
           >
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
               <span>Gate &amp; Access</span>
@@ -911,16 +908,17 @@ export function GateDashboard() {
 
       {/* Bottom Floating Control Dock */}
       <ChamferBox
-        corners={{ tl: 8, tr: 8, br: 12, bl: 12 }}
+        corners={{ tl: 0, tr: 0, br: 0, bl: 0 }}
+        radius={12}
         wrapperClassName="fixed bottom-4 left-1/2 -translate-x-1/2 z-30"
-        className="glass-surface-strong px-2 py-1.5 flex items-center gap-1.5"
+        className="glass-surface-strong px-2 py-1.5 flex items-center gap-1"
       >
         <Tooltip content="Upload real image frame for ALPR inference" relationship="label">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             aria-label="Upload image frame for ALPR"
-            className="w-8 h-8 rounded-[7px] bg-white/55 hover:bg-white/80 border border-white/70 flex items-center justify-center text-slate-900 cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-white/65 hover:bg-white/85 border border-white/75 flex items-center justify-center text-slate-900 cursor-pointer"
           >
             <Add16Regular />
           </button>
@@ -930,7 +928,7 @@ export function GateDashboard() {
           type="button"
           disabled={triggeringAlpr}
           onClick={() => void handleTriggerAlpr()}
-          className="px-3.5 h-8 rounded-[7px] bg-slate-950 hover:bg-slate-800 text-white text-xs font-mono-tabular font-semibold cursor-pointer whitespace-nowrap disabled:opacity-60"
+          className="px-3.5 h-8 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-mono-tabular font-semibold cursor-pointer whitespace-nowrap disabled:opacity-60 mx-0.5"
         >
           {triggeringAlpr ? '[SCANNING...]' : '[ALPR]'}
         </button>
@@ -940,7 +938,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => void handleSnapshot()}
             aria-label="Capture snapshot"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-slate-800 cursor-pointer"
           >
             <Camera20Regular />
           </button>
@@ -951,7 +949,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => void handleBarrierCommand('OPEN_BARRIER')}
             aria-label="Open barrier"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-emerald-700 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-emerald-700 cursor-pointer"
           >
             <LockOpen20Regular />
           </button>
@@ -962,7 +960,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => void handleBarrierCommand('CLOSE_BARRIER')}
             aria-label="Close barrier"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-slate-800 cursor-pointer"
           >
             <LockClosed20Regular />
           </button>
@@ -973,7 +971,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => void handleBarrierCommand('MANUAL_HOLD')}
             aria-label="Manual hold barrier"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-amber-700 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-amber-700 cursor-pointer"
           >
             <Warning20Regular />
           </button>
@@ -984,7 +982,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => setEditModalOpen(true)}
             aria-label="Gate settings"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-slate-800 cursor-pointer"
           >
             <Options20Regular />
           </button>
@@ -997,7 +995,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => prevGate && navigate(`/gates/${prevGate.id}`)}
             aria-label="Previous gate"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-slate-800 cursor-pointer"
           >
             <ChevronLeft16Regular />
           </button>
@@ -1008,7 +1006,7 @@ export function GateDashboard() {
             type="button"
             onClick={() => nextGate && navigate(`/gates/${nextGate.id}`)}
             aria-label="Next gate"
-            className="w-8 h-8 rounded-[7px] bg-white/45 hover:bg-white/75 border border-white/65 flex items-center justify-center text-slate-800 cursor-pointer"
+            className="w-8 h-8 rounded-lg hover:bg-white/55 flex items-center justify-center text-slate-800 cursor-pointer"
           >
             <ChevronRight16Regular />
           </button>

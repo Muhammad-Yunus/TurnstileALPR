@@ -107,6 +107,7 @@ interface GateWorkerState {
   latestLiveFrame: Buffer | null;
   motionSkipped: number;
   reconnectCount: number;
+  restartingFromWatchdog: boolean;
 }
 
 export class RtspIngestionPipeline extends EventEmitter {
@@ -134,6 +135,7 @@ export class RtspIngestionPipeline extends EventEmitter {
         state.lastError = `Stream stalled (${Math.round((now - state.lastLiveFrameMs) / 1000)}s without frame); restarting reader`;
         state.connected = false;
         state.measuredFps = 0;
+        state.restartingFromWatchdog = true;
         logger.warn('rtsp', state.lastError, {
           gateId: state.gate.id,
           gateCode: state.gate.code,
@@ -200,6 +202,7 @@ export class RtspIngestionPipeline extends EventEmitter {
       latestLiveFrame: null,
       motionSkipped: 0,
       reconnectCount: 0,
+      restartingFromWatchdog: false,
     };
     this.workers.set(gate.id, state);
     this.spawnFfmpegReader(state);
@@ -266,11 +269,22 @@ export class RtspIngestionPipeline extends EventEmitter {
       return;
     }
 
+    const isRtsp = gate.rtspUrl.startsWith('rtsp');
     const args = [
       '-hide_banner',
       '-loglevel',
       'error',
-      ...(gate.rtspUrl.startsWith('rtsp') ? ['-rtsp_transport', 'tcp', '-stimeout', '4000000'] : []),
+      '-fflags',
+      'nobuffer',
+      '-flags',
+      'low_delay',
+      '-analyzeduration',
+      '1000000',
+      '-probesize',
+      '1000000',
+      ...(isRtsp
+        ? ['-rtsp_transport', 'tcp', '-stimeout', '4000000']
+        : ['-use_wallclock_as_timestamps', '1', '-rw_timeout', '4000000']),
       '-i',
       gate.rtspUrl,
       // Branch A (stdout / fd 1): Real-time live MJPEG stream for browser fallback relay
@@ -299,6 +313,7 @@ export class RtspIngestionPipeline extends EventEmitter {
       'pipe:3',
     ];
 
+    state.restartingFromWatchdog = false;
     const proc = spawn('ffmpeg', args, {
       stdio: ['ignore', 'pipe', 'pipe', 'pipe'],
       shell: false,
@@ -403,14 +418,15 @@ export class RtspIngestionPipeline extends EventEmitter {
       }
       if (!state.stopped) {
         state.reconnectCount++;
-        if (state.reconnectCount === 1 || state.reconnectCount % 5 === 0) {
+        const delay = state.restartingFromWatchdog ? 500 : state.backoffMs;
+        if (!state.restartingFromWatchdog && (state.reconnectCount === 1 || state.reconnectCount % 5 === 0)) {
           logger.warn('rtsp', `Stream disconnected; scheduling reconnect #${state.reconnectCount}`, {
             gateId: gate.id,
             gateCode: gate.code,
-            context: { lastError: state.lastError, backoffMs: state.backoffMs },
+            context: { lastError: state.lastError, backoffMs: delay },
           });
         }
-        const delay = state.backoffMs;
+        state.restartingFromWatchdog = false;
         state.backoffMs = Math.min(30_000, Math.round(state.backoffMs * 1.5));
         state.reconnectTimer = setTimeout(() => this.spawnFfmpegReader(state), delay);
       }

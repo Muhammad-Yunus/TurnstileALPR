@@ -102,10 +102,11 @@ export function OsdOverlay({
       )}
 
       {/* Center Frosted-Glass Callout Card */}
-      <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2.5 pointer-events-auto">
+      <div className="absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-3 pointer-events-auto">
         <div className="flex items-center gap-2">
           <ChamferBox
-            corners={{ tl: 8, tr: 10, br: 6, bl: 10 }}
+            corners={{ tl: 0, tr: 0, br: 0, bl: 0 }}
+            radius={10}
             borderColor="rgba(255,255,255,0.62)"
             shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
             className="glass-surface-pill"
@@ -121,7 +122,8 @@ export function OsdOverlay({
           </ChamferBox>
 
           <ChamferBox
-            corners={{ tl: 7, tr: 7, br: 7, bl: 7 }}
+            corners={{ tl: 0, tr: 0, br: 0, bl: 0 }}
+            radius={9}
             borderColor="rgba(255,255,255,0.62)"
             shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
             className="glass-surface-pill"
@@ -137,7 +139,8 @@ export function OsdOverlay({
           </ChamferBox>
 
           <ChamferBox
-            corners={{ tl: 10, tr: 8, br: 10, bl: 6 }}
+            corners={{ tl: 0, tr: 0, br: 0, bl: 0 }}
+            radius={10}
             borderColor={isOpen ? 'rgba(110,231,183,0.72)' : 'rgba(255,255,255,0.62)'}
             shadow="drop-shadow(0 8px 20px rgba(15,23,42,0.22))"
             className="glass-surface-pill"
@@ -158,16 +161,17 @@ export function OsdOverlay({
         {detection && (
           <div className="flex flex-col items-start">
             <ChamferBox
-              corners={{ tl: 8, tr: 14, br: 0, bl: 0 }}
+              corners={{ tl: 0, tr: 18, br: -1, bl: -1 }}
+              radius={10}
               borderColor="rgba(255,255,255,0.58)"
-              shadow="drop-shadow(0 6px 14px rgba(0,0,0,0.2))"
-              wrapperClassName="ml-2.5"
-              className="glass-surface-pill px-4 py-1.5 text-[11px] font-medium text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+              shadow="drop-shadow(0 6px 14px rgba(0,0,0,0.18))"
+              className="glass-surface-pill w-[170px] px-3.5 py-1.5 text-[11px] font-medium text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
             >
               ALPR Recognition
             </ChamferBox>
             <ChamferBox
-              corners={{ tl: 6, tr: 26, br: 8, bl: 12 }}
+              corners={{ tl: -1, tr: 24, br: 0, bl: 0 }}
+              radius={14}
               borderColor="rgba(255,255,255,0.52)"
               shadow="drop-shadow(0 18px 34px rgba(0,0,0,0.34))"
               className="glass-surface-smoked p-4 w-[228px] text-white space-y-3"
@@ -177,17 +181,17 @@ export function OsdOverlay({
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/16 border border-white/30 text-xs">
                   <Checkmark16Regular className="text-white shrink-0" />
                   <span className="font-mono-tabular truncate">Plate: {detection.plateNumber}</span>
                 </div>
 
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/16 border border-white/30 text-xs">
                   <Grid16Regular className="text-white shrink-0" />
                   <span className="truncate">Type: {detection.vehicleType}</span>
                 </div>
 
-                <div className="flex items-center gap-2 px-2.5 py-2 rounded-[7px] bg-white/16 border border-white/30 text-xs">
+                <div className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-white/16 border border-white/30 text-xs">
                   <TextAlignLeft16Regular className="text-white shrink-0" />
                   <span className="truncate">Access: {detection.decisionStatus}</span>
                 </div>
