@@ -40,31 +40,43 @@ h4,
 }
 
 .glass-panel {
-  background: rgba(247, 249, 252, 0.58);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: rgba(242, 245, 249, 0.62);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
   border: 1px solid rgba(255, 255, 255, 0.68);
-  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 .glass-panel-strong {
-  background: rgba(247, 249, 252, 0.68);
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.76);
+  background: rgba(242, 245, 249, 0.72);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.11);
 }
 
 .glass-osd-callout {
-  background: rgba(84, 92, 104, 0.48);
-  backdrop-filter: blur(20px) saturate(135%);
-  -webkit-backdrop-filter: blur(20px) saturate(135%);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  background: rgba(74, 83, 95, 0.52);
+  backdrop-filter: blur(22px) saturate(110%);
+  -webkit-backdrop-filter: blur(22px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.26);
+}
+
+.glass-osd-pill {
+  background: rgba(128, 138, 152, 0.42);
+  backdrop-filter: blur(18px) saturate(110%);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
 }
 
 .glass-chamfer {
   clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.glass-tab-chamfer {
+  clip-path: polygon(0 6px, 6px 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
 
 .glass-scrollbar::-webkit-scrollbar {

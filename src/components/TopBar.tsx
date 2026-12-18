@@ -136,9 +136,27 @@ export function TopBar({
             >
               <Subtract16Regular />
             </button>
-            <span className="px-2 py-1 rounded-lg bg-white/70 border border-slate-900/10 text-xs font-mono-tabular text-slate-900 min-w-[56px] text-center">
-              {zoomPct}%
-            </span>
+            <Menu>
+              <MenuTrigger disableButtonEnhancement>
+                <button
+                  type="button"
+                  aria-label="Zoom presets"
+                  className="px-2 py-1 rounded-lg bg-white/55 hover:bg-white/75 border border-white/70 text-xs font-mono-tabular text-slate-900 min-w-[66px] inline-flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                >
+                  <span>{zoomPct}%</span>
+                  <ChevronDown16Regular className="w-3.5 h-3.5 text-slate-500" />
+                </button>
+              </MenuTrigger>
+              <MenuPopover>
+                <MenuList>
+                  {[75, 100, 125, 150].map((preset) => (
+                    <MenuItem key={preset} onClick={() => onZoomChange?.(preset)}>
+                      {preset}%
+                    </MenuItem>
+                  ))}
+                </MenuList>
+              </MenuPopover>
+            </Menu>
             <button
               type="button"
               aria-label="Zoom in stream"
@@ -189,7 +207,7 @@ export function TopBar({
             size="small"
             icon={<Add20Regular />}
             onClick={onOpenAddGate}
-            className="!rounded-xl !bg-white/85 !border-slate-900/10 !text-slate-900 !font-medium whitespace-nowrap"
+            className="!rounded-xl !bg-white/60 !border-white/75 !text-slate-900 !font-medium whitespace-nowrap"
           >
             Add Gate
           </Button>
@@ -199,7 +217,7 @@ export function TopBar({
             size="small"
             icon={<CloudArrowUp20Regular />}
             onClick={onExportLogs}
-            className="!rounded-xl !bg-white/85 !border-slate-900/10 !text-slate-900 !font-medium whitespace-nowrap"
+            className="!rounded-xl !bg-white/45 hover:!bg-white/70 !border-white/70 !text-slate-900 !font-medium whitespace-nowrap"
           >
             Export
           </Button>

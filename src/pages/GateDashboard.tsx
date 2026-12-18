@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Button,
-  Input,
-  Select,
   Spinner,
   Tooltip,
 } from '@fluentui/react-components';
@@ -84,9 +82,9 @@ function GlassBarSlider({
   return (
     <div className="space-y-1.5">
       <div className="text-[11px] font-medium text-slate-700">{label}</div>
-      <div className="relative h-6 rounded-lg bg-slate-900/10 border border-white/65 overflow-hidden select-none">
+      <div className="relative h-7 rounded-lg bg-slate-900/12 border border-white/60 overflow-hidden select-none">
         <div
-          className="absolute inset-y-0 left-0 bg-white/75 border-r border-slate-900/15 transition-[width] duration-75"
+          className="absolute inset-y-0 left-0 bg-white/75 border-r border-slate-900/12 transition-[width] duration-75"
           style={{ width: `${trackPct}%` }}
         />
         <div
@@ -454,15 +452,15 @@ export function GateDashboard() {
       />
 
       {/* Left Floating OSD Panel */}
-      <aside className="fixed left-5 top-[72px] bottom-5 w-[264px] z-20 flex flex-col">
-        <div className="flex items-end gap-1 px-0.5">
+      <aside className="fixed left-5 top-[72px] bottom-5 w-[262px] z-20 flex flex-col">
+        <div className="flex items-end gap-1.5 px-0">
           <button
             type="button"
             onClick={() => setLeftTab('live')}
-            className={`px-3.5 py-1.5 rounded-t-xl text-xs font-medium transition-colors cursor-pointer ${
+            className={`glass-tab-chamfer px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               leftTab === 'live'
                 ? 'glass-panel-strong text-slate-950 border-b-0'
-                : 'bg-white/35 backdrop-blur-md text-slate-800 hover:bg-white/55 border border-white/40 border-b-0'
+                : 'bg-white/48 backdrop-blur-xl text-slate-700 hover:bg-white/68 border border-white/60 border-b-0'
             }`}
           >
             Live Feed
@@ -470,10 +468,10 @@ export function GateDashboard() {
           <button
             type="button"
             onClick={() => setLeftTab('logs')}
-            className={`px-3.5 py-1.5 rounded-t-xl text-xs font-medium transition-colors cursor-pointer ${
+            className={`glass-tab-chamfer px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               leftTab === 'logs'
                 ? 'glass-panel-strong text-slate-950 border-b-0'
-                : 'bg-white/35 backdrop-blur-md text-slate-800 hover:bg-white/55 border border-white/40 border-b-0'
+                : 'bg-white/48 backdrop-blur-xl text-slate-700 hover:bg-white/68 border border-white/60 border-b-0'
             }`}
           >
             Vehicle Logs
@@ -488,50 +486,57 @@ export function GateDashboard() {
                 <button
                   type="button"
                   onClick={() => navigate('/')}
-                  className="text-[11px] font-normal text-slate-600 hover:text-slate-950 flex items-center gap-1 cursor-pointer"
+                  title="Return to Gate Directory"
+                  className="text-[11px] font-normal text-slate-600 hover:text-slate-950 flex items-center gap-0.5 cursor-pointer"
                 >
-                  <ArrowLeft16Regular /> Directory
+                  <ArrowLeft16Regular />
                 </button>
                 <ChevronUp16Regular className="text-slate-600" />
               </div>
             </div>
 
             <div className="flex items-center gap-1.5">
-              <Input
-                size="small"
-                placeholder="Search plate..."
-                value={plateSearch}
-                onChange={(_, d) => setPlateSearch(d.value)}
-                contentBefore={<Search16Regular className="text-slate-500" />}
-                className="!flex-1 !rounded-xl !bg-white/60"
-              />
-              <Tooltip content="Run ALPR on RTSP ring buffer" relationship="label">
-                <Button
-                  size="small"
-                  appearance="secondary"
-                  icon={<ChevronDown16Regular />}
-                  onClick={() => void handleTriggerAlpr()}
-                  className="!rounded-xl !bg-white/60"
+              <div className="flex-1 flex items-center gap-1.5 h-8 px-2.5 rounded-xl bg-white/55 border border-white/75 focus-within:bg-white/75">
+                <Search16Regular className="text-slate-500 shrink-0" />
+                <input
+                  type="text"
+                  placeholder="Search plate..."
+                  value={plateSearch}
+                  onChange={(e) => setPlateSearch(e.target.value)}
+                  className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none"
                 />
+              </div>
+              <Tooltip content="Run ALPR on RTSP ring buffer" relationship="label">
+                <button
+                  type="button"
+                  onClick={() => void handleTriggerAlpr()}
+                  aria-label="Run ALPR on RTSP ring buffer"
+                  className="w-8 h-8 rounded-xl bg-white/55 hover:bg-white/80 border border-white/75 flex items-center justify-center text-slate-700 cursor-pointer shrink-0"
+                >
+                  <ChevronDown16Regular />
+                </button>
               </Tooltip>
             </div>
 
             {/* 2x2 Snapshot & RustFS Crop Grid */}
             <div className="grid grid-cols-2 gap-2">
-              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/70 flex items-center justify-center text-[10px] text-slate-400">
+              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/75 flex items-center justify-center text-[10px] text-slate-400">
                 {activeDet?.fullFrameKey ? (
-                  <img
-                    src={activeDet.fullFrameKey}
-                    alt="Full frame vehicle capture"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                  <>
+                    <img
+                      src={activeDet.fullFrameKey}
+                      alt="Vehicle ROI vehicle zoom"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover scale-[1.42] object-[62%_65%]"
+                    />
+                    <span className="absolute right-[20%] bottom-[22%] w-[26%] h-[24%] border-[1.5px] border-sky-400 bg-sky-400/15 rounded-[2px] pointer-events-none" />
+                  </>
                 ) : (
                   <span>No Capture</span>
                 )}
               </div>
 
-              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/70 flex items-center justify-center text-[10px] text-slate-400">
+              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/75 flex items-center justify-center text-[10px] text-slate-400">
                 {rtspConnected ? (
                   <img
                     src={latestLiveJpgUrl}
@@ -544,7 +549,7 @@ export function GateDashboard() {
                 )}
               </div>
 
-              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/70 flex items-center justify-center">
+              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/75 flex items-center justify-center">
                 {rtspConnected ? (
                   <img
                     src={latestLiveJpgUrl}
@@ -554,13 +559,13 @@ export function GateDashboard() {
                   />
                 ) : null}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-7 h-7 rounded-full bg-slate-950/65 text-white flex items-center justify-center border border-white/40">
+                  <span className="w-7 h-7 rounded-full bg-slate-950/60 text-white flex items-center justify-center border border-white/40">
                     <Video20Filled />
                   </span>
                 </div>
               </div>
 
-              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/70 flex items-center justify-center text-[10px] text-slate-400">
+              <div className="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-900 border border-white/75 flex items-center justify-center text-[10px] text-slate-400">
                 {activeDet?.plateCropKey ? (
                   <img
                     src={activeDet.plateCropKey}
@@ -581,12 +586,10 @@ export function GateDashboard() {
           <div className="flex-1 flex flex-col min-h-0">
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900 mb-2">
               <span>{leftTab === 'live' ? 'Detections' : 'All Vehicle Logs'}</span>
-              <span className="font-mono-tabular text-[11px] font-normal text-slate-500">
-                {filteredDetections.length} events
-              </span>
+              <ChevronUp16Regular className="text-slate-600" />
             </div>
 
-            <div className="flex-1 overflow-y-auto glass-scrollbar space-y-2 pr-1">
+            <div className="flex-1 overflow-y-auto glass-scrollbar divide-y divide-slate-900/8 pr-0.5">
               {filteredDetections.length === 0 ? (
                 <div className="py-6 text-center text-xs text-slate-600">
                   No real detections logged for {gate.code} yet.
@@ -608,10 +611,8 @@ export function GateDashboard() {
                       key={det.id}
                       type="button"
                       onClick={() => setSelectedDetection(det)}
-                      className={`w-full text-left rounded-xl px-2.5 py-1.5 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                        isSelected
-                          ? 'bg-white/75 shadow-xs border border-white/80'
-                          : 'hover:bg-white/40'
+                      className={`w-full text-left rounded-lg px-2 py-2 transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                        isSelected ? 'bg-white/55' : 'hover:bg-white/35'
                       }`}
                     >
                       <div className="min-w-0 space-y-0.5">
@@ -629,13 +630,13 @@ export function GateDashboard() {
                         </div>
                       </div>
 
-                      <div className="flex flex-col items-end gap-1 shrink-0 text-[11px] text-slate-500 font-mono-tabular">
+                      <div className="flex flex-col items-end gap-1.5 shrink-0 text-[11px] text-slate-600 font-mono-tabular">
                         <span>
                           {new Date(det.detectedAt).toLocaleTimeString('en-GB', {
                             hour12: false,
                           })}
                         </span>
-                        <ChevronRight16Regular className="text-slate-400" />
+                        <ChevronRight16Regular className="text-slate-500" />
                       </div>
                     </button>
                   );
@@ -648,7 +649,7 @@ export function GateDashboard() {
 
       {/* Right Floating Telemetry & Calibration Panel + Vertical Tool Strip */}
       <div className="fixed right-5 top-[72px] bottom-5 z-20 flex items-start gap-2.5">
-        <div className="glass-panel-strong rounded-2xl p-1.5 flex flex-col items-center gap-1.5 mt-4">
+        <div className="glass-panel-strong rounded-2xl p-1.5 flex flex-col items-center gap-1.5 mt-1">
           <Tooltip content="Toggle bounding boxes" relationship="label" positioning="before">
             <button
               type="button"
@@ -657,7 +658,7 @@ export function GateDashboard() {
               className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition-colors ${
                 showBboxes
                   ? 'bg-slate-950 text-white'
-                  : 'text-slate-700 hover:bg-white/70'
+                  : 'text-slate-700 hover:bg-white/60'
               }`}
             >
               <Crop20Regular />
@@ -669,7 +670,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => setOsdVisible((v) => !v)}
               aria-label="Toggle OSD visibility"
-              className="w-8 h-8 rounded-xl hover:bg-white/70 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-xl hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               {osdVisible ? <Eye20Regular /> : <EyeOff20Regular />}
             </button>
@@ -680,7 +681,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => navigate('/')}
               aria-label="Back to Gate Directory"
-              className="w-8 h-8 rounded-xl hover:bg-white/70 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-xl hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <Grid20Regular />
             </button>
@@ -691,7 +692,7 @@ export function GateDashboard() {
               type="button"
               onClick={() => setRegistryOpen(true)}
               aria-label="Open Vehicle Registry"
-              className="w-8 h-8 rounded-xl hover:bg-white/70 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-xl hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <History20Regular />
             </button>
@@ -702,14 +703,14 @@ export function GateDashboard() {
               type="button"
               onClick={() => void handleBarrierCommand('MANUAL_HOLD')}
               aria-label="Set barrier to manual hold"
-              className="w-8 h-8 rounded-xl hover:bg-white/70 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-xl hover:bg-white/60 text-slate-700 flex items-center justify-center cursor-pointer"
             >
               <LockClosed20Regular />
             </button>
           </Tooltip>
         </div>
 
-        <aside className="glass-panel-strong glass-chamfer rounded-2xl p-4 w-[258px] h-full overflow-y-auto glass-scrollbar flex flex-col gap-3">
+        <aside className="glass-panel-strong glass-chamfer rounded-2xl p-3.5 w-[258px] h-full overflow-y-auto glass-scrollbar flex flex-col gap-3">
           {/* Vehicle Metrics */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-xs font-display font-semibold text-slate-900">
@@ -717,22 +718,22 @@ export function GateDashboard() {
               <ChevronUp16Regular className="text-slate-600" />
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="text-[11px] font-medium text-slate-600">Plate Position</div>
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `X ${activeTelemetry.platePosition.x}` : '—'}
                   </div>
                   <div className="text-[10px] text-slate-600">Width</div>
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `Y ${activeTelemetry.platePosition.y}` : '—'}
                   </div>
                   <div className="text-[10px] text-slate-600">Height</div>
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `Z ${activeTelemetry.platePosition.z}` : '—'}
                   </div>
@@ -741,48 +742,40 @@ export function GateDashboard() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="text-[11px] font-medium text-slate-600">Confidence</div>
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[10px] text-slate-600">Score</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeDet ? `${(activeDet.ocrConfidence * 100).toFixed(1)}%` : '—'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[10px] text-slate-600">Match</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `${activeTelemetry.matchScore}%` : '—'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5">
                   <div className="text-[10px] text-slate-600">Speed</div>
                   <div className="text-[11px] font-mono-tabular font-semibold text-slate-950">
                     {activeTelemetry ? `${activeTelemetry.speedKmh} km/h` : '—'}
                   </div>
                 </div>
               </div>
-              {activeDet && (
-                <div className="text-[10px] font-mono-tabular text-slate-600 flex justify-between px-0.5">
-                  <span>
-                    {activeDet.latencyMs}ms · {activeTelemetry?.inferencePath || 'alpr'}
-                  </span>
-                  <span>{activeTelemetry?.traceId || ''}</span>
-                </div>
-              )}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <div className="text-[11px] font-medium text-slate-600">Dimensions</div>
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5 text-[11px] font-mono-tabular font-medium text-slate-900">
                   {activeTelemetry ? `L ${activeTelemetry.dimensions.lengthM}m` : '—'}
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5 text-[11px] font-mono-tabular font-medium text-slate-900">
                   {activeTelemetry ? `W ${activeTelemetry.dimensions.widthM}m` : '—'}
                 </div>
-                <div className="rounded-lg bg-white/45 border border-white/65 px-2 py-1.5 text-[11px] font-mono-tabular text-slate-900">
+                <div className="rounded-lg bg-white/48 border border-white/70 px-2 py-1.5 text-[11px] font-mono-tabular font-medium text-slate-900">
                   {activeTelemetry ? `H ${activeTelemetry.dimensions.heightM}m` : '—'}
                 </div>
               </div>
@@ -796,20 +789,23 @@ export function GateDashboard() {
             <div className="text-xs font-display font-semibold text-slate-900">
               Vehicle Classification
             </div>
-            <Select
-              size="small"
-              value={colorCategory}
-              onChange={(_, d) => setColorCategory(d.value)}
-              className="!w-full !bg-white/55"
-            >
-              <option value="Vehicle Color">Vehicle Color</option>
-              <option value="Chassis Silhouette">
-                Chassis: {activeDet?.vehicleType ?? 'None'}
-              </option>
-            </Select>
+            <div className="relative">
+              <select
+                aria-label="Classification dimension"
+                value={colorCategory}
+                onChange={(e) => setColorCategory(e.target.value)}
+                className="w-full h-8 appearance-none rounded-xl bg-white/55 border border-white/75 px-3 pr-8 text-xs text-slate-900 focus:outline-none focus:bg-white/75 cursor-pointer"
+              >
+                <option value="Vehicle Color">Vehicle Color</option>
+                <option value="Chassis Silhouette">
+                  Chassis: {activeDet?.vehicleType ?? 'None'}
+                </option>
+              </select>
+              <ChevronDown16Regular className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 pointer-events-none" />
+            </div>
 
-            <div className="flex items-stretch gap-1.5">
-              <div className="flex items-center gap-2 rounded-xl bg-white/50 border border-white/70 px-2.5 py-1.5 flex-1 min-w-0">
+            <div className="flex items-center h-8 rounded-xl bg-white/55 border border-white/75 overflow-hidden">
+              <div className="flex items-center gap-2 px-2.5 flex-1 min-w-0">
                 <span
                   className="w-4 h-4 rounded border border-slate-400/50 shrink-0"
                   style={{ backgroundColor: activeDet?.vehicleColorHex ?? 'transparent' }}
@@ -818,8 +814,9 @@ export function GateDashboard() {
                   {activeDet?.vehicleColorHex ?? '—'}
                 </span>
               </div>
-              <div className="rounded-xl bg-white/50 border border-white/70 px-2.5 py-1.5 flex items-center font-mono-tabular text-xs font-medium text-slate-700 shrink-0">
-                {activeTelemetry ? `${activeTelemetry.colorConfidence}%` : '—'}
+              <span className="h-4 w-px bg-slate-900/12 shrink-0" />
+              <div className="px-2.5 font-mono-tabular text-xs font-medium text-slate-700 shrink-0">
+                {activeTelemetry ? `${activeTelemetry.colorConfidence} %` : '—'}
               </div>
             </div>
           </div>

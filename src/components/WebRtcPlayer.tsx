@@ -150,25 +150,31 @@ export function WebRtcPlayer({
       </div>
 
       {/* Overhead scrim */}
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 via-black/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 via-black/18 to-transparent pointer-events-none" />
 
       {/* Overhead Stream Telemetry Banner */}
       <div className="absolute top-[74px] left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-        <div className="px-3 py-0.5 text-white/95 font-mono-tabular text-[12px] tracking-wider flex items-center gap-2 whitespace-nowrap drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+        <div className="px-3 py-0.5 text-white font-mono-tabular text-[13px] tracking-[0.06em] flex items-center gap-2.5 whitespace-nowrap drop-shadow-[0_1px_5px_rgba(0,0,0,0.85)]">
           <span>
             CAM {String(gate.id).padStart(2, '0')} - {gate.name}
           </span>
-          <span className="opacity-65">|</span>
+          <span className="opacity-70">|</span>
           <span>
             {webrtcActive && streamMode === 'whep'
               ? 'WEBRTC LIVE'
               : showLiveMjpeg
-                ? `ALPR LIVE · ${measuredFps} FPS`
+                ? 'ALPR LIVE'
                 : showLastCapture
                   ? 'ALPR CAPTURE'
                   : 'RTSP OFFLINE'}
           </span>
-          <span className="opacity-65">|</span>
+          {showLiveMjpeg && measuredFps > 0 && (
+            <>
+              <span className="opacity-70">|</span>
+              <span>{measuredFps} FPS</span>
+            </>
+          )}
+          <span className="opacity-70">|</span>
           <span className="inline-flex items-center gap-1.5">
             <span>REC</span>
             <span
@@ -177,7 +183,7 @@ export function WebRtcPlayer({
               }`}
             />
           </span>
-          <span className="opacity-65">|</span>
+          <span className="opacity-70">|</span>
           <span>{formattedClock}</span>
         </div>
       </div>
